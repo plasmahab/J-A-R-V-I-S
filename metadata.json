@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S",
+  "description": "Just A Rather Very Intelligent System — Iron Man-style voice AI assistant with Gemini, Google Search grounding, camera vision, STEM solver, flowchart studio, and live app builder.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --hud-bg: #000000;
+    --hud-surface: #040b10;
+    --hud-cyan: #7df9ff;
+    --hud-teal: #00b8d4;
+    --hud-border: rgba(0, 184, 212, 0.38);
+  }
+
+  html,
+  body {
+    background-color: #000000;
+    color: #e6faff;
+    font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-hud {
+  font-family: 'Orbitron', system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+}
+
+.font-mono-hud {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-frame {
+  background: linear-gradient(160deg, rgba(4, 16, 24, 0.88) 0%, rgba(2, 7, 12, 0.94) 100%);
+  border: 1px solid rgba(0, 184, 212, 0.34);
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
+  box-shadow: inset 0 0 18px rgba(0, 184, 212, 0.08);
+}
+
+.hud-chamfer-sm {
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+.hud-glow-text {
+  text-shadow: 0 0 12px rgba(125, 249, 255, 0.55);
+}
+
+.hud-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(0, 184, 212, 0.14) 0%, rgba(0, 0, 0, 0) 54%),
+    linear-gradient(rgba(0, 184, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 184, 212, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+@keyframes hudSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hudSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hudBarSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-hud-spin {
+  animation: hudSpinSlow 18s linear infinite;
+}
+
+.animate-hud-spin-fast {
+  animation: hudSpinSlow 2.2s linear infinite;
+}
+
+.animate-hud-spin-rev {
+  animation: hudSpinReverse 12s linear infinite;
+}
+
+.animate-hud-spin-rev-fast {
+  animation: hudSpinReverse 1.6s linear infinite;
+}
+
+.animate-hud-sweep {
+  animation: hudBarSweep 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hud-spin,
+  .animate-hud-spin-fast,
+  .animate-hud-spin-rev,
+  .animate-hud-spin-rev-fast,
+  .animate-hud-sweep {
+    animation: none;
+  }
+}
+
+.katex {
+  color: #e6faff;
+  font-size: 1.05em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
+
+/* Custom subtle HUD scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 184, 212, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 184, 212, 0.35);
+}
